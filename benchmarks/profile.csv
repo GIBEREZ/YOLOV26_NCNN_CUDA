@@ -1,0 +1,5 @@
+model,repeats,kernels_per_frame,kernel_ms,inter_kernel_gap_ms,memcpy_ms
+yolo26n-cls,20,141,0.374002,1.573664,0.025937
+yolo26s-cls,20,149,0.535283,1.139859,0.025941
+yolo26n,20,359,1.488601,2.956412,0.456516
+yolo26x,20,647,10.088953,2.024816,0.496608

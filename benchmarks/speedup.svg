@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 572" role="img">
+<title>YOLO26 inference speedup by task and model size</title>
+<desc>Mean Vulkan latency divided by mean CUDA latency. Values above one favor CUDA.</desc>
+<rect width="1080" height="572" rx="22" fill="#10172a"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f5f8ff">
+<text x="38" y="52" font-size="34" fill="#59ead3" font-weight="750" text-anchor="start">YOLO26</text>
+<text x="198" y="52" font-size="34" fill="#f5f8ff" font-weight="700" text-anchor="start">CUDA vs Vulkan</text>
+<text x="39" y="86" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="start">RTX 4080 SUPER   /   FP32   /   batch 1   /   20 runs per backend</text>
+<text x="1040" y="51" font-size="34" fill="#59ead3" font-weight="750" text-anchor="end">33 / 35</text>
+<text x="1040" y="84" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="end">lower latency on CUDA</text>
+<path d="M38 108H1042" stroke="#33425e"/>
+<text x="39" y="143" font-size="15" fill="#aebfe0" font-weight="700" text-anchor="start">TASK</text>
+<text x="221" y="143" font-size="15" fill="#aebfe0" font-weight="700" text-anchor="middle">INPUT</text>
+<text x="351" y="143" font-size="22" fill="#f5f8ff" font-weight="700" text-anchor="middle">n</text>
+<text x="505" y="143" font-size="22" fill="#f5f8ff" font-weight="700" text-anchor="middle">s</text>
+<text x="659" y="143" font-size="22" fill="#f5f8ff" font-weight="700" text-anchor="middle">m</text>
+<text x="813" y="143" font-size="22" fill="#f5f8ff" font-weight="700" text-anchor="middle">l</text>
+<text x="967" y="143" font-size="22" fill="#f5f8ff" font-weight="700" text-anchor="middle">x</text>
+<text x="39" y="187" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Detect</text>
+<text x="221" y="187" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">640</text>
+<rect x="278" y="158" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="351" y="188" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.05×</text>
+<rect x="432" y="158" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="505" y="188" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.33×</text>
+<rect x="586" y="158" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="659" y="188" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.39×</text>
+<rect x="740" y="158" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="813" y="188" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.33×</text>
+<rect x="894" y="158" width="146" height="44" rx="7" fill="#087269"/>
+<text x="967" y="188" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.57×</text>
+<text x="39" y="238" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Instance seg.</text>
+<text x="221" y="238" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">640</text>
+<rect x="278" y="209" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="351" y="239" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.31×</text>
+<rect x="432" y="209" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="505" y="239" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.27×</text>
+<rect x="586" y="209" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="659" y="239" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.47×</text>
+<rect x="740" y="209" width="146" height="44" rx="7" fill="#087269"/>
+<text x="813" y="239" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.21×</text>
+<rect x="894" y="209" width="146" height="44" rx="7" fill="#087269"/>
+<text x="967" y="239" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.11×</text>
+<text x="39" y="289" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Pose</text>
+<text x="221" y="289" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">640</text>
+<rect x="278" y="260" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="351" y="290" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.06×</text>
+<rect x="432" y="260" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="505" y="290" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.27×</text>
+<rect x="586" y="260" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="659" y="290" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.45×</text>
+<rect x="740" y="260" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="813" y="290" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.41×</text>
+<rect x="894" y="260" width="146" height="44" rx="7" fill="#087269"/>
+<text x="967" y="290" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.58×</text>
+<text x="39" y="340" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Rotated boxes</text>
+<text x="221" y="340" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">1024</text>
+<rect x="278" y="311" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="351" y="341" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.18×</text>
+<rect x="432" y="311" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="505" y="341" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.20×</text>
+<rect x="586" y="311" width="146" height="44" rx="7" fill="#0b666b"/>
+<text x="659" y="341" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.84×</text>
+<rect x="740" y="311" width="146" height="44" rx="7" fill="#087269"/>
+<text x="813" y="341" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.30×</text>
+<rect x="894" y="311" width="146" height="44" rx="7" fill="#0b666b"/>
+<text x="967" y="341" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.54×</text>
+<text x="39" y="391" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Classify</text>
+<text x="221" y="391" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">224</text>
+<rect x="278" y="362" width="146" height="44" rx="7" fill="#713b34"/>
+<text x="351" y="392" font-size="22" fill="#ffdfbf" font-weight="650" text-anchor="middle">0.74×</text>
+<rect x="432" y="362" width="146" height="44" rx="7" fill="#713b34"/>
+<text x="505" y="392" font-size="22" fill="#ffdfbf" font-weight="650" text-anchor="middle">0.61×</text>
+<rect x="586" y="362" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="659" y="392" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.20×</text>
+<rect x="740" y="362" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="813" y="392" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.09×</text>
+<rect x="894" y="362" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="967" y="392" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.27×</text>
+<text x="39" y="442" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Semantic seg.</text>
+<text x="221" y="442" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">1024</text>
+<rect x="278" y="413" width="146" height="44" rx="7" fill="#087269"/>
+<text x="351" y="443" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.37×</text>
+<rect x="432" y="413" width="146" height="44" rx="7" fill="#087269"/>
+<text x="505" y="443" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.25×</text>
+<rect x="586" y="413" width="146" height="44" rx="7" fill="#087269"/>
+<text x="659" y="443" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.68×</text>
+<rect x="740" y="413" width="146" height="44" rx="7" fill="#087269"/>
+<text x="813" y="443" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.34×</text>
+<rect x="894" y="413" width="146" height="44" rx="7" fill="#0b666b"/>
+<text x="967" y="443" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.59×</text>
+<text x="39" y="493" font-size="19" fill="#f5f8ff" font-weight="600" text-anchor="start">Depth</text>
+<text x="221" y="493" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="middle">768</text>
+<rect x="278" y="464" width="146" height="44" rx="7" fill="#233e5d"/>
+<text x="351" y="494" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.19×</text>
+<rect x="432" y="464" width="146" height="44" rx="7" fill="#18536c"/>
+<text x="505" y="494" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.31×</text>
+<rect x="586" y="464" width="146" height="44" rx="7" fill="#087269"/>
+<text x="659" y="494" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.07×</text>
+<rect x="740" y="464" width="146" height="44" rx="7" fill="#0b666b"/>
+<text x="813" y="494" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">1.57×</text>
+<rect x="894" y="464" width="146" height="44" rx="7" fill="#087269"/>
+<text x="967" y="494" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">2.41×</text>
+<text x="39" y="547" font-size="18" fill="#b6c7e1" font-weight="500" text-anchor="start">Mean latency ratio   =   Vulkan ms / CUDA ms</text>
+<text x="1040" y="547" font-size="18" fill="#59ead3" font-weight="600" text-anchor="end">Above 1× favors CUDA</text>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+ultralytics @ git+https://github.com/ultralytics/ultralytics.git@9e763e85f24b9c8cdacef86aae5e5f6ce72199d7
+torch==2.15.0
+torchvision==0.29.2
+ncnn==1.0.20261020
+pnnx==20260526
