@@ -1,11 +1,31 @@
 // Copyright 2026 GIBEREZ
 // SPDX-License-Identifier: BSD-3-Clause
 
-#pragma once
+#include "yolo26.h"
+
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
 
 #define STB_IMAGE_WRITE_STATIC
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "stb_image_write.h"
+#include <stb_image_write.h>
+
+namespace yolo26 {
+
+namespace fs = std::filesystem;
+using std::string;
+using std::vector;
+using ncnn::Mat;
+
+static void check(bool ok, const string& reason)
+{
+    if (!ok) throw std::runtime_error(reason);
+}
 
 struct Box
 {
@@ -174,9 +194,11 @@ static void dense_map(const Model& m, const Image& im, const Mat& pred, const st
     save_map(prefix + ".png", im, image);
 }
 
-static void decode(const Model& m, const Image& im, const Outputs& out, const fs::path& path)
+void decode(const Model& m, const Image& im, const Outputs& out, const fs::path& path)
 {
+    if (path.has_parent_path()) fs::create_directories(path.parent_path());
     const string prefix = path.string();
+    check(out.size() == (m.task == "segment" ? 2u : 1u), "Output count mismatch");
     const Mat& pred = out.front();
     std::ofstream info(prefix + ".tsv");
     info.exceptions(std::ios::badbit | std::ios::failbit);
@@ -187,9 +209,10 @@ static void decode(const Model& m, const Image& im, const Outputs& out, const fs
         check(pred.w == m.classes && pred.dims == 1, "Invalid classification shape");
         vector<int> order(m.classes);
         std::iota(order.begin(), order.end(), 0);
-        std::partial_sort(order.begin(), order.begin() + 5, order.end(), [&](int a, int b) { return pred[a] > pred[b]; });
+        const int top = std::min(m.classes, 5);
+        std::partial_sort(order.begin(), order.begin() + top, order.end(), [&](int a, int b) { return pred[a] > pred[b]; });
         info << "class_id\tlabel\tprobability\n";
-        for (int i = 0; i < 5; ++i)
+        for (int i = 0; i < top; ++i)
         {
             int id = order[i];
             info << id << '\t' << m.labels[id] << '\t' << pred[id] << '\n';
@@ -222,7 +245,7 @@ static void decode(const Model& m, const Image& im, const Outputs& out, const fs
                  << px(b.x + b.w / 2) << '\t' << py(b.y + b.h / 2);
         if (m.task == "pose")
         {
-            for (int k = 5; k < pred.h; k += 3)
+            for (int k = 4 + m.classes; k < pred.h; k += 3)
                 info << '\t' << px(pred.row(k)[b.index]) << '\t' << py(pred.row(k+1)[b.index]) << '\t' << pred.row(k+2)[b.index];
         }
         if (m.task == "segment")
@@ -234,3 +257,5 @@ static void decode(const Model& m, const Image& im, const Outputs& out, const fs
         info << '\n';
     }
 }
+
+} // namespace yolo26

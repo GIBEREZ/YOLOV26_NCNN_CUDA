@@ -10,9 +10,7 @@ cmake-build-*/
 *.ncnn.bin
 *.nsys-rep
 *.sqlite
-.venv/
 .cache/
-__pycache__/
 *.log
 build/
 weights/
